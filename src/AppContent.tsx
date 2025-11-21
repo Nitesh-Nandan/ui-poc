@@ -1,20 +1,30 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text, Icon } from './components/atoms';
 import { ReminderScreen } from './screens/ReminderScreen';
 import { CalendarScreen } from './screens/CalendarScreen';
-import { TestScreen } from './screens/TestScreen';
-import { Text, Icon } from './components/atoms';
 import { SemanticColors, Spacing } from './brand';
 
+type TabType = 'list' | 'calendar';
+
 export const AppContent: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'list' | 'calendar' | 'test'>('list');
+  const [activeTab, setActiveTab] = useState<TabType>('list');
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'list':
+        return <ReminderScreen />;
+      case 'calendar':
+        return <CalendarScreen />;
+      default:
+        return <ReminderScreen />;
+    }
+  };
 
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        {activeTab === 'list' && <ReminderScreen />}
-        {activeTab === 'calendar' && <CalendarScreen />}
-        {activeTab === 'test' && <TestScreen />}
+        {renderContent()}
       </View>
 
       <View style={styles.bottomNav}>
@@ -67,31 +77,6 @@ export const AppContent: React.FC = () => {
             Calendar
           </Text>
         </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.navItem}
-          onPress={() => setActiveTab('test')}
-        >
-          <Icon
-            name="notifications"
-            size={Spacing.xl}
-            color={
-              activeTab === 'test'
-                ? SemanticColors.primary
-                : SemanticColors.textSecondary
-            }
-          />
-          <Text
-            variant="caption"
-            color={
-              activeTab === 'test'
-                ? SemanticColors.primary
-                : SemanticColors.textSecondary
-            }
-          >
-            Tests
-          </Text>
-        </TouchableOpacity>
       </View>
     </View>
   );
@@ -104,14 +89,14 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingTop: Spacing['3xl'], // Status bar spacing
+    paddingTop: Spacing.xl,
   },
   bottomNav: {
     flexDirection: 'row',
     backgroundColor: SemanticColors.surface,
     borderTopWidth: 1,
     borderTopColor: SemanticColors.border,
-    paddingBottom: Spacing.lg,
+    paddingBottom: Spacing.md,
     paddingTop: Spacing.sm,
   },
   navItem: {
