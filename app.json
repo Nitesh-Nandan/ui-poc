@@ -16,7 +16,10 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.reminderapp.app"
+      "bundleIdentifier": "com.reminderapp.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -30,7 +33,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "410e374a-bd65-4cab-9447-9264e6e4c8ea"
+        "projectId": "47f4c948-b1d4-48c7-b332-1ea5e2beb65b"
       }
     }
   }
