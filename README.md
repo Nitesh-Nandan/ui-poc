@@ -1,193 +1,108 @@
-# JobConnect - Mobile App
+# Reminder App
 
-A demonstrative React Native mobile app showcasing a comprehensive architecture with dual-role functionality (Candidate & Employer).
+A modern, intuitive mobile application for managing reminders and events, built with React Native and Expo.
 
 ## 🎯 Overview
 
-This app demonstrates:
-- **Complete Brand System** - Comprehensive design tokens (colors, typography, spacing, borders, shadows, animations)
-- **Atomic Design Pattern** - From atoms to organisms
-- **Role-Based Architecture** - Separate experiences for candidates and employers
-- **TypeScript** - Full type safety
-- **Scalable Structure** - Organized for large-scale applications
+The Reminder App helps you stay organized by allowing you to create, manage, and track your events and tasks. With flexible recurrence options and reliable push notifications, you'll never miss an important moment.
 
-## 📁 Architecture Highlights
+## ✨ Features
 
-### Brand System (`src/brand/`)
-The heart of the design system with:
-- **Colors**: Primitives, semantic colors, and theme support (light/dark)
-- **Typography**: Font families, scales, and predefined text styles
-- **Spacing**: Consistent spacing scale for padding, margin, and gaps
-- **Borders**: Radius values and component-specific radii
-- **Shadows**: Platform-aware shadow elevations
-- **Animations**: Duration and easing presets
+- **📝 Smart Event Management**
+  - Create, edit, and delete events easily
+  - Add titles, descriptions, and precise times
+  - Set custom reminder alerts (e.g., 10 minutes before)
 
-### Components (`src/components/`)
-Following atomic design principles:
-- **Atoms**: Button, Text, Input, Icon, Avatar, Badge, Card
-- **Molecules**: SearchBar, FormField, ListItem
-- **Organisms**: Header, JobCard, CandidateReviewCard
+- **🔄 Flexible Recurrence**
+  - **Standard Options**: Daily, Weekly, One-time
+  - **Weekday Specific**: Repeat on specific days (e.g., "Every Monday")
+  - **Custom Intervals**: "Every 3 days", "Every 2 weeks", etc.
 
-### Screens (`src/screens/`)
-Role-specific screens:
-- **Candidate**: Home, Job Search, Applications, Profile
-- **Employer**: Dashboard, Job Posting, Candidate Review, Company Profile
-- **Shared**: Settings, Notifications
-- **Auth**: Login, Signup, Onboarding
+- **📅 Calendar View**
+  - Visual monthly calendar
+  - Indicators for days with events
+  - Tap to view events for a specific date
+
+- **🔔 Reliable Notifications**
+  - Local push notifications for all reminders
+  - Intelligent scheduling for recurring events
+  - Auto-rescheduling on app launch and background fetch
+
+- **🎨 Modern UI/UX**
+  - Clean, distraction-free design
+  - "Upcoming" and "Recently Passed" event sections
+  - Dark mode ready (using semantic color tokens)
 
 ## 🚀 Getting Started
 
+### Prerequisites
+
+- Node.js (v14 or later)
+- npm or yarn
+- Expo Go app on your mobile device (or Android/iOS simulator)
+
 ### Installation
 
-```bash
-# Install dependencies
-npm install
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd reminder-app
+   ```
 
-# Start the development server
-npm start
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-# Run on iOS simulator
-npm run ios
+3. **Start the application**
+   ```bash
+   npx expo start
+   ```
 
-# Run on Android emulator
-npm run android
-```
+4. **Run on device**
+   - Scan the QR code with the Expo Go app (Android) or Camera app (iOS).
+   - Press `a` for Android Emulator or `i` for iOS Simulator.
 
-### Project Structure
+## 📁 Project Structure
+
+The project follows a scalable, atomic design architecture:
 
 ```
 src/
-├── brand/              # Design system
-│   ├── colors/        # Color palette & themes
-│   ├── typography/    # Fonts & text styles
-│   ├── spacing/       # Spacing scale
-│   ├── borders/       # Border radius & widths
-│   ├── shadows/       # Shadow elevations
-│   └── animations/    # Animation presets
-├── components/        # UI components
-│   ├── atoms/        # Basic building blocks
-│   ├── molecules/    # Combined atoms
-│   └── organisms/    # Complex components
-├── screens/          # App screens
-├── contexts/         # React contexts (Auth, Theme)
-├── types/            # TypeScript definitions
-├── utils/            # Helper functions
-└── constants/        # App constants
+├── brand/              # Design system (Colors, Typography, Spacing)
+├── components/         # Reusable UI components
+│   ├── atoms/          # Basic elements (Button, Text, Icon)
+│   ├── molecules/      # Complex elements (EventCard)
+│   └── organisms/      # Feature components (EventForm)
+├── contexts/           # State management (ReminderContext)
+├── screens/            # Application screens (ReminderScreen, CalendarScreen)
+├── types/              # TypeScript definitions
+└── utils/              # Helper functions (Notifications, Recurrence logic)
 ```
 
-## 🎨 Brand System Usage
+## 🛠 Tech Stack
 
-### Colors
-```typescript
-import { SemanticColors, PrimitiveColors } from './src/brand';
+- **Framework**: React Native (via Expo SDK 52)
+- **Language**: TypeScript
+- **Navigation**: Custom Tab Navigation
+- **Storage**: AsyncStorage (Local persistence)
+- **Notifications**: Expo Notifications
+- **Icons**: Material Icons
 
-// Use semantic colors for meaning
-<View style={{ backgroundColor: SemanticColors.primary }} />
+## 🧪 Testing
 
-// Use primitives for specific shades
-<View style={{ backgroundColor: PrimitiveColors.blue500 }} />
-```
+The app includes a built-in test suite for verifying recurrence logic.
 
-### Typography
-```typescript
-import { TextStyles, FontSizes } from './src/brand';
+1. Navigate to `src/utils/recurrence.test.ts` to see the test cases.
+2. (Dev Mode) You can enable the Test Screen to run assertions directly on the device.
 
-// Use predefined text styles
-<Text style={TextStyles.h1}>Heading</Text>
+## 📱 usage
 
-// Or use our Text component with variants
-<Text variant="h1">Heading</Text>
-```
-
-### Spacing
-```typescript
-import { Spacing, Padding } from './src/brand';
-
-// Consistent spacing
-<View style={{ padding: Spacing.lg, gap: Spacing.md }} />
-```
-
-### Borders & Shadows
-```typescript
-import { BorderRadius, Shadows } from './src/brand';
-
-<View style={{
-  borderRadius: BorderRadius.lg,
-  ...Shadows.md
-}} />
-```
-
-## 📱 Features Demonstrated
-
-### Candidate Features
-- ✅ Job discovery and search
-- ✅ Job recommendations
-- ✅ Application tracking
-- ✅ Profile management
-
-### Employer Features
-- ✅ Application dashboard
-- ✅ Candidate review
-- ✅ Job posting management
-- ✅ Company profile
-
-### Shared Features
-- ✅ Authentication (Login/Signup)
-- ✅ Theme switching (Light/Dark)
-- ✅ Settings
-- ✅ Notifications
-
-## 🔧 Key Concepts
-
-### 1. Brand System First
-All visual properties come from the brand system - no magic numbers!
-
-### 2. Atomic Design
-Components are built progressively:
-- Atoms → Molecules → Organisms → Templates → Screens
-
-### 3. Type Safety
-Full TypeScript coverage with strict types for:
-- Props interfaces
-- API responses
-- Navigation params
-
-### 4. Separation of Concerns
-- Components handle UI
-- Contexts manage state
-- Utils provide helpers
-- Constants define configuration
-
-### 5. Scalability
-Structure supports growth:
-- Easy to add new components
-- Simple to extend themes
-- Clear patterns to follow
-
-## 📚 Documentation
-
-See [PROJECT_ARCHITECTURE.md](./PROJECT_ARCHITECTURE.md) for detailed architectural documentation.
-
-## 🎓 Learning Points
-
-This app demonstrates:
-1. **Comprehensive Design System** - Every aspect of the UI is tokenized
-2. **Component Composition** - Building complex UIs from simple pieces
-3. **Role-Based Design** - Handling multiple user types elegantly
-4. **TypeScript Best Practices** - Type-safe React Native development
-5. **Scalable Architecture** - Patterns that work for large teams
-
-## 📝 Notes
-
-This is a demonstrative app showing architecture patterns. In production:
-- Add proper navigation (React Navigation)
-- Implement real API calls
-- Add state management (React Query, Redux)
-- Include error boundaries
-- Add analytics
-- Implement testing
+1. **Add an Event**: Tap the "+ Add Event" button in the header.
+2. **Set Details**: Enter title, description, date, and time.
+3. **Choose Recurrence**: Select "Daily", "Weekly", or specific weekdays like "Monday".
+4. **View Calendar**: Switch to the Calendar tab to see your schedule at a glance.
 
 ---
 
-Built with ❤️ to demonstrate modern React Native architecture
-
+Built with ❤️ using React Native
