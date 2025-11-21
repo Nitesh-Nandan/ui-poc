@@ -1,250 +1,97 @@
-import React from 'react';
-import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { useAuth } from './contexts';
-import { HomeScreen } from './screens/candidate/HomeScreen';
-import { DashboardScreen } from './screens/employer/DashboardScreen';
-import { LoginScreen } from './screens/auth/LoginScreen';
-import { Text, Button, Icon } from './components/atoms';
+import React, { useState } from 'react';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { ReminderScreen } from './screens/ReminderScreen';
+import { CalendarScreen } from './screens/CalendarScreen';
+import { TestScreen } from './screens/TestScreen';
+import { Text, Icon } from './components/atoms';
 import { SemanticColors, Spacing } from './brand';
 
 export const AppContent: React.FC = () => {
-  const { isAuthenticated, user, logout } = useAuth();
-
-  if (!isAuthenticated) {
-    return <LoginScreen />;
-  }
-
-  // Simple navigation (without react-navigation for simplicity)
-  const [activeScreen, setActiveScreen] = React.useState<string>(
-    user?.role === 'candidate' ? 'home' : 'dashboard'
-  );
-
-  const renderScreen = () => {
-    if (user?.role === 'candidate') {
-      return <HomeScreen />;
-    } else {
-      return <DashboardScreen />;
-    }
-  };
+  const [activeTab, setActiveTab] = useState<'list' | 'calendar' | 'test'>('list');
 
   return (
     <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <Text variant="h3">
-            {user?.role === 'candidate' ? '👔 JobConnect' : '💼 Employer Portal'}
-          </Text>
-        </View>
-        <TouchableOpacity onPress={logout} style={styles.logoutButton}>
-          <Icon name="logout" size={24} color={SemanticColors.error} />
-        </TouchableOpacity>
+      <View style={styles.content}>
+        {activeTab === 'list' && <ReminderScreen />}
+        {activeTab === 'calendar' && <CalendarScreen />}
+        {activeTab === 'test' && <TestScreen />}
       </View>
 
-      {/* Main Content */}
-      <View style={styles.content}>{renderScreen()}</View>
-
-      {/* Bottom Navigation */}
       <View style={styles.bottomNav}>
-        {user?.role === 'candidate' ? (
-          <>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('home')}
-            >
-              <Icon
-                name="home"
-                size={24}
-                color={
-                  activeScreen === 'home'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'home'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Home
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('search')}
-            >
-              <Icon
-                name="search"
-                size={24}
-                color={
-                  activeScreen === 'search'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'search'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Search
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('applications')}
-            >
-              <Icon
-                name="document"
-                size={24}
-                color={
-                  activeScreen === 'applications'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'applications'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Applications
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('profile')}
-            >
-              <Icon
-                name="user"
-                size={24}
-                color={
-                  activeScreen === 'profile'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'profile'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Profile
-              </Text>
-            </TouchableOpacity>
-          </>
-        ) : (
-          <>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('dashboard')}
-            >
-              <Icon
-                name="home"
-                size={24}
-                color={
-                  activeScreen === 'dashboard'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'dashboard'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Dashboard
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('posting')}
-            >
-              <Icon
-                name="plus"
-                size={24}
-                color={
-                  activeScreen === 'posting'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'posting'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Post Job
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('candidates')}
-            >
-              <Icon
-                name="candidate"
-                size={24}
-                color={
-                  activeScreen === 'candidates'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'candidates'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Candidates
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.navItem}
-              onPress={() => setActiveScreen('company')}
-            >
-              <Icon
-                name="company"
-                size={24}
-                color={
-                  activeScreen === 'company'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              />
-              <Text
-                variant="caption"
-                color={
-                  activeScreen === 'company'
-                    ? SemanticColors.primary
-                    : SemanticColors.textSecondary
-                }
-              >
-                Company
-              </Text>
-            </TouchableOpacity>
-          </>
-        )}
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => setActiveTab('list')}
+        >
+          <Icon
+            name="list"
+            size={Spacing.xl}
+            color={
+              activeTab === 'list'
+                ? SemanticColors.primary
+                : SemanticColors.textSecondary
+            }
+          />
+          <Text
+            variant="caption"
+            color={
+              activeTab === 'list'
+                ? SemanticColors.primary
+                : SemanticColors.textSecondary
+            }
+          >
+            List
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => setActiveTab('calendar')}
+        >
+          <Icon
+            name="calendar"
+            size={Spacing.xl}
+            color={
+              activeTab === 'calendar'
+                ? SemanticColors.primary
+                : SemanticColors.textSecondary
+            }
+          />
+          <Text
+            variant="caption"
+            color={
+              activeTab === 'calendar'
+                ? SemanticColors.primary
+                : SemanticColors.textSecondary
+            }
+          >
+            Calendar
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.navItem}
+          onPress={() => setActiveTab('test')}
+        >
+          <Icon
+            name="notifications"
+            size={Spacing.xl}
+            color={
+              activeTab === 'test'
+                ? SemanticColors.primary
+                : SemanticColors.textSecondary
+            }
+          />
+          <Text
+            variant="caption"
+            color={
+              activeTab === 'test'
+                ? SemanticColors.primary
+                : SemanticColors.textSecondary
+            }
+          >
+            Tests
+          </Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -255,26 +102,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: SemanticColors.background,
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-    paddingTop: Spacing['3xl'],
-    backgroundColor: SemanticColors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: SemanticColors.border,
-  },
-  headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  logoutButton: {
-    padding: Spacing.sm,
-  },
   content: {
     flex: 1,
+    paddingTop: Spacing['3xl'], // Status bar spacing
   },
   bottomNav: {
     flexDirection: 'row',
@@ -282,12 +112,12 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: SemanticColors.border,
     paddingBottom: Spacing.lg,
+    paddingTop: Spacing.sm,
   },
   navItem: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: Spacing.sm,
+    justifyContent: 'center',
     gap: Spacing.xs,
   },
 });
-

@@ -4,10 +4,10 @@ import { IconProps } from './Icon.types';
 import { SemanticColors } from '../../../brand';
 
 // Simple icon component using emoji/text (can be replaced with react-native-vector-icons)
-export const Icon: React.FC<IconProps> = ({ 
-  name, 
-  size = 24, 
-  color = SemanticColors.textPrimary 
+export const Icon: React.FC<IconProps> = ({
+  name,
+  size = 24,
+  color = SemanticColors.textPrimary
 }) => {
   const iconMap: { [key: string]: string } = {
     home: '🏠',
@@ -38,7 +38,13 @@ export const Icon: React.FC<IconProps> = ({
     back: '←',
     forward: '→',
     menu: '☰',
+    'chevron-left': '◀',
+    'chevron-right': '▶',
+
+    refresh: '🔄',
+    list: '📋',
   };
+
 
   return (
     <Text style={{ fontSize: size, color }}>

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "JobConnect",
-    "slug": "jobconnect-app",
+    "name": "Reminder App",
+    "slug": "reminder-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -16,18 +16,22 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.jobconnect.app"
+      "bundleIdentifier": "com.reminderapp.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#2196F3"
       },
-      "package": "com.jobconnect.app"
+      "package": "com.reminderapp.app"
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "410e374a-bd65-4cab-9447-9264e6e4c8ea"
+      }
     }
   }
 }
-
